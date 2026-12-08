@@ -130,7 +130,7 @@ void anim_apply_deferred_transition(Object *);
 void func_80023BE4(Vec4s *arg0, Object *arg1, ColorRGBA *arg2);
 void func_80028FCC(void);
 // void func_80029044(void);
-u8 func_8001E188(u8 arg0);
+s32 func_8001E188(u8 arg0);
 void battle_match_init(void);
 void replay_respawn_player(s16 playerId);
 void battle_round_init(void);

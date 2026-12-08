@@ -135,10 +135,8 @@ s32 func_8001DFE4(s32 playerId) {
     return v1;
 }
 
-#ifdef NON_EQUIVALENT
-u8 func_8001E188(u8 playerId) {
+s32 func_8001E188(u8 playerId) {
     u8 sp14[NUM_CHARACTERS];
-    s32 pad;
     u8 characterId;
     u8 v1;
     u8 i;
@@ -148,25 +146,30 @@ u8 func_8001E188(u8 playerId) {
 
     if (gCharacterSelectResult != -1 && characterId != gCharacterSelectResult && gCharacterSelectResult != SONORK &&
         gCharacterSelectResult != DEMITRON) {
-        characterId = gCharacterSelectResult;
+        i = gCharacterSelectResult;
         gCharacterSelectResult = -1;
-        return characterId;
+        return i;
     }
 
-    while (TRUE) {
+    while (!v1) {
         for (i = 0; i < NUM_CHARACTERS; i++) {
-            if (characterId != i || characterId == DEMITRON || characterId == SONORK) {
-                if (i == DEMITRON || i == CHARACTER_5 || i == SONORK) {
+            if (i == characterId && characterId != DEMITRON && characterId != SONORK) {
+                continue;
+            }
+
+            switch (i) {
+                case DEMITRON:
+                case CHARACTER_5:
+                case SONORK:
                     continue;
-                }
-                if (FALSE) {}
-                if (!D_800B6350[playerId][i]) {
-                    sp14[v1++] = i;
-                }
+            }
+
+            if (!D_800B6350[playerId][i]) {
+                sp14[v1++] = i;
             }
         }
 
-        if (v1 == 0) {
+        if (!v1) {
             if (!D_800B6350[playerId][characterId] && characterId != DEMITRON) {
                 return characterId;
             } else if (!D_800B6350[playerId][SONORK]) {
@@ -177,16 +180,10 @@ u8 func_8001E188(u8 playerId) {
                 return -1;
             }
         }
-
-        if (v1 != 0) {
-            return sp14[gFrameCounter % v1];
-        }
     }
+
+    return sp14[gFrameCounter % v1];
 }
-#else
-#pragma GLOBAL_ASM("asm/nonmatchings/plyrsel/func_8001E188.s")
-u8 func_8001E188(u8 playerId);
-#endif
 
 void func_8001E378(Object *obj) {
     Object *a1;
